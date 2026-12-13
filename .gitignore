@@ -1,0 +1,174 @@
+
+# ==========================================
+# SMARTCARE PROJECT - GITIGNORE
+# Flutter + FastAPI + PostgreSQL
+# ==========================================
+
+
+# ==========================================
+# GENERAL / MACOS
+# ==========================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.VolumeIcon.icns
+.TemporaryItems
+*.swp
+*.swo
+*~
+
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets/
+
+
+# ==========================================
+# FASTAPI / PYTHON BACKEND
+# ==========================================
+
+# Virtual environments
+smartcare_backend/.venv/
+smartcare_backend/venv/
+smartcare_backend/env/
+smartcare_backend/ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checking and linting
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# Logs
+*.log
+smartcare_backend/logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# Keep Alembic migrations tracked
+# Keep requirements.txt tracked
+
+
+# ==========================================
+# FLUTTER / DART FRONTEND
+# ==========================================
+
+# Dart and Flutter cache
+smartcare_app/.dart_tool/
+smartcare_app/.packages
+smartcare_app/.pub-cache/
+smartcare_app/.pub/
+smartcare_app/build/
+
+# Generated Flutter plugin files
+smartcare_app/.flutter-plugins
+smartcare_app/.flutter-plugins-dependencies
+
+# Generated Dart files
+*.freezed.dart
+*.g.dart
+*.mocks.dart
+
+# Flutter generated files
+smartcare_app/.metadata
+
+# ==========================================
+# ANDROID
+# ==========================================
+
+smartcare_app/android/.gradle/
+smartcare_app/android/app/build/
+smartcare_app/android/local.properties
+smartcare_app/android/key.properties
+smartcare_app/android/.cxx/
+*.jks
+*.keystore
+
+
+# ==========================================
+# IOS
+# ==========================================
+
+smartcare_app/ios/Pods/
+smartcare_app/ios/build/
+smartcare_app/ios/Flutter/ephemeral/
+smartcare_app/ios/Flutter/.last_build_id
+
+# ==========================================
+# MACOS FLUTTER
+# ==========================================
+
+smartcare_app/macos/Pods/
+smartcare_app/macos/build/
+smartcare_app/macos/Flutter/ephemeral/
+
+
+# ==========================================
+# WINDOWS FLUTTER
+# ==========================================
+
+smartcare_app/windows/flutter/ephemeral/
+
+
+# ==========================================
+# IDE / EDITORS
+# ==========================================
+
+.idea/
+.vscode/
+*.code-workspace
+
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
+*.tmp
+*.temp
+*.cache
+Thumbs.db
+desktop.ini
