@@ -1,18 +1,27 @@
-"""The connection between FastAPI and PostgreSQL."""
+import os
+from collections.abc import AsyncGenerator
+from pathlib import Path
 
-from collections.abc import AsyncIterator
-
+from dotenv import load_dotenv
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.core.config import get_settings
+# Load .env from smartcare_backend/
+BASE_DIR = Path(__file__).resolve().parents[2]
+load_dotenv(BASE_DIR / ".env")
 
-# pool_pre_ping replaces dead connections, e.g. after PostgreSQL restarts.
-engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not set in .env")
 
-SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+engine = create_async_engine(DATABASE_URL, echo=False, future=True)
+
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
 
 
-async def get_db() -> AsyncIterator[AsyncSession]:
-    """Give one database session to one request and close it afterwards."""
-    async with SessionLocal() as session:
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    async with AsyncSessionLocal() as session:
         yield session
