@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/network/api_client.dart';
 import '../../../../core/storage/app_preferences.dart';
 import '../../../../core/storage/session_storage.dart';
 import '../../data/auth_providers.dart';
@@ -24,6 +25,11 @@ class AuthController extends AsyncNotifier<AuthSession?> {
   /// Restores the saved session from secure storage when the app starts.
   @override
   Future<AuthSession?> build() {
+    // The API client reports here when the server has ended the session.
+    ref.listen(
+      sessionExpiryProvider,
+      (previous, next) => state = const AsyncData(null),
+    );
     return ref.read(sessionStorageProvider).read();
   }
 
@@ -66,6 +72,7 @@ class AuthController extends AsyncNotifier<AuthSession?> {
 
   /// Signs out and deletes the saved session from the device.
   Future<void> signOut() async {
+    await ref.read(authRepositoryProvider).logout();
     await ref.read(sessionStorageProvider).clear();
     state = const AsyncData(null);
   }
