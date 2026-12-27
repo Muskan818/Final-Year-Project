@@ -32,6 +32,9 @@ abstract final class Routes {
   /// Home of a signed-in patient.
   static const String patientHome = '/patient';
 
+  /// The patient's profile tab.
+  static const String patientProfile = '/patient/profile';
+
   /// Home of a signed-in family member / caregiver.
   static const String caregiverHome = '/caregiver';
 
@@ -63,6 +66,10 @@ abstract final class Routes {
 
   /// Returns true if [location] is one of the role home screens.
   static bool isRoleHome(String location) => _roleHomes.contains(location);
+
+  /// Returns true if only patients may open [location].
+  static bool isPatientArea(String location) =>
+      location == patientHome || location.startsWith('$patientHome/');
 
   /// Returns the home route that belongs to [role].
   static String homeFor(UserRole role) {

@@ -10,7 +10,10 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/onboarding_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/dashboard/presentation/patient_dashboard_screen.dart';
 import '../../features/dashboard/presentation/role_home_placeholder.dart';
+import '../../features/patient/presentation/patient_shell.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../storage/app_preferences.dart';
 import 'routes.dart';
 
@@ -67,10 +70,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       // Placeholders until each role's real dashboard is built.
-      GoRoute(
-        path: Routes.patientHome,
-        builder: (context, state) =>
-            const RoleHomePlaceholder(role: UserRole.patient),
+      // Patient screens share a bottom navigation bar.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            PatientShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.patientHome,
+                builder: (context, state) => const PatientDashboardScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.patientProfile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: Routes.caregiverHome,
@@ -122,6 +143,9 @@ String? _redirect(Ref ref, String location) {
         Routes.isAuthFlow(location);
     if (isPublic) return home;
     if (Routes.isRoleHome(location) && location != home) return home;
+    if (Routes.isPatientArea(location) && session.role != UserRole.patient) {
+      return home;
+    }
     return null;
   }
 
