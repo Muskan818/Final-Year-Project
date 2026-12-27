@@ -24,6 +24,9 @@ abstract interface class AuthRepository {
     required UserRole role,
   });
 
+  /// Ends the session on the server.
+  Future<void> logout();
+
   /// Signs in (or registers) with a Google account.
   Future<AuthSession> loginWithGoogle();
 

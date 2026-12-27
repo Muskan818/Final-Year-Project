@@ -46,6 +46,9 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> logout() async {}
+
+  @override
   Future<AuthSession> loginWithGoogle() async {
     await Future<void>.delayed(_latency);
     return _buildSession(
